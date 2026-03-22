@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oryella No. 1 — The Oryelle Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #FAF7F2;
+    --black: #0A0A0A;
+    --gold: #B8960C;
+    --burgundy: #6B2737;
+    --grey: #888888;
+    --noir: #141414;
+    --bordeaux: #5C1F2E;
+  }
+  body {
+    background: var(--bg);
+    font-family: 'EB Garamond', Georgia, serif;
+    color: var(--black);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  /* Header */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 32px 60px;
+    border-bottom: 1px solid rgba(184,150,12,0.2);
+    animation: fadeDown 1s ease forwards;
+  }
+  .header-brand {
+    font-family: 'EB Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .header-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--grey);
+    letter-spacing: 0.1em;
+  }
+  .header-season {
+    font-family: 'EB Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--grey);
+  }
+  /* Main layout */
+  .main {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    min-height: calc(100vh - 81px);
+  }
+  /* Bag stage */
+  .stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px;
+    position: relative;
+    background: var(--bg);
+  }
+  .stage::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 60px; right: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(184,150,12,0.2), transparent);
+  }
+  .bag-wrapper {
+    position: relative;
+    animation: riseIn 1.4s cubic-bezier(0.16,1,0.3,1) forwards;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  /* Shadow */
+  .bag-shadow {
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 340px;
+    height: 24px;
+    background: radial-gradient(ellipse, rgba(0,0,0,0.18) 0%, transparent 70%);
+    filter: blur(8px);
+    transition: all 0.6s ease;
+  }
+  /* Info panel */
+  .panel {
+    border-left: 1px solid rgba(184,150,12,0.15);
+    padding: 60px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    animation: fadeIn 1.2s ease 0.3s forwards;
+    opacity: 0;
+  }
+  .panel-top {}
+  .collection-label {
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.15;
+    color: var(--black);
+    margin-bottom: 8px;
+  }
+  .product-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--grey);
+    margin-bottom: 40px;
+  }
+  .gold-rule {
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    margin-bottom: 40px;
+    opacity: 0.6;
+  }
+  /* Colourway selector */
+  .colourway-label {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-bottom: 16px;
+  }
+  .colourways {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .swatch {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    padding: 10px 16px;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+  }
+  .swatch.active {
+    border-color: rgba(184,150,12,0.4);
+    background: rgba(184,150,12,0.03);
+  }
+  .swatch-circle {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+  }
+  .swatch:hover .swatch-circle { transform: scale(1.15); }
+  .swatch-name {
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--black);
+  }
+  /* Specifications */
+  .spec-label {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-bottom: 16px;
+  }
+  .specs {
+    margin-bottom: 40px;
+  }
+  .spec-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  .spec-key {
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--grey);
+  }
+  .spec-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-style: italic;
+    color: var(--black);
+    text-align: right;
+    max-width: 200px;
+  }
+  /* Prospectus callout */
+  .prospectus-note {
+    border-left: 2px solid var(--gold);
+    padding: 16px 20px;
+    background: rgba(184,150,12,0.04);
+    margin-bottom: 40px;
+  }
+  .prospectus-note p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    font-style: italic;
+    color: var(--black);
+    line-height: 1.6;
+  }
+  .prospectus-note span {
+    display: block;
+    font-family: 'EB Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 8px;
+    font-style: normal;
+  }
+  /* Placement */
+  .placement-line {
+    font-size: 12px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: gap 0.3s ease;
+  }
+  .placement-line:hover { gap: 18px; }
+  .placement-line::after {
+    content: '→';
+    transition: transform 0.3s ease;
+  }
+  /* Batch note */
+  .batch-note {
+    font-size: 12px;
+    color: var(--grey);
+    letter-spacing: 0.1em;
+    margin-top: 12px;
+    font-style: italic;
+  }
+  /* Footer strip */
+  .footer-strip {
+    border-top: 1px solid rgba(184,150,12,0.15);
+    padding: 20px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-text {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(136,136,136,0.5);
+  }
+  /* Detail toggle */
+  .detail-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 48px;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+  }
+  .tab {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--grey);
+    padding: 10px 0;
+    margin-right: 28px;
+    cursor: pointer;
+    border-bottom: 1px solid transparent;
+    margin-bottom: -1px;
+    transition: all 0.3s ease;
+  }
+  .tab.active {
+    color: var(--black);
+    border-bottom-color: var(--gold);
+  }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+  /* Interior view overlay */
+  .view-toggle {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+  }
+  .view-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.15);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .view-dot.active {
+    background: var(--gold);
+    transform: scale(1.3);
+  }
+  /* Animations */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes riseIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @media (max-width: 900px) {
+    .main { grid-template-columns: 1fr; }
+    .panel { border-left: none; border-top: 1px solid rgba(184,150,12,0.15); padding: 40px 28px; }
+    .header { padding: 24px 28px; }
+    .stage { padding: 40px 20px; min-height: 500px; }
+    .footer-strip { padding: 16px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-brand">Oryella Noir Atelier</div>
+  <div class="header-title">The Oryelle Collection</div>
+  <div class="header-season">Launch — 2026</div>
+</header>
+
+<div class="main">
+
+  <!-- BAG STAGE -->
+  <div class="stage">
+    <div class="bag-wrapper" id="bagWrapper">
+      <svg id="bagSVG" viewBox="0 0 480 520" width="420" height="455" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Leather texture gradient - Noir -->
+          <linearGradient id="leatherNoir" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#1c1c1c"/>
+            <stop offset="30%" style="stop-color:#141414"/>
+            <stop offset="70%" style="stop-color:#0e0e0e"/>
+            <stop offset="100%" style="stop-color:#1a1a1a"/>
+          </linearGradient>
+          <linearGradient id="leatherNoirSide" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#0a0a0a"/>
+            <stop offset="100%" style="stop-color:#1f1f1f"/>
+          </linearGradient>
+          <linearGradient id="leatherNoirTop" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#222222"/>
+            <stop offset="100%" style="stop-color:#141414"/>
+          </linearGradient>
+          <!-- Leather texture gradient - Bordeaux -->
+          <linearGradient id="leatherBordeaux" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#6b2030"/>
+            <stop offset="30%" style="stop-color:#5c1f2e"/>
+            <stop offset="70%" style="stop-color:#4a1824"/>
+            <stop offset="100%" style="stop-color:#63202e"/>
+          </linearGradient>
+          <linearGradient id="leatherBordeauxSide" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#3d1220"/>
+            <stop offset="100%" style="stop-color:#6b2030"/>
+          </linearGradient>
+          <linearGradient id="leatherBordeauxTop" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#7a2535"/>
+            <stop offset="100%" style="stop-color:#5c1f2e"/>
+          </linearGradient>
+          <!-- Hardware gradient -->
+          <linearGradient id="hardware" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#4a4035"/>
+            <stop offset="40%" style="stop-color:#2a2218"/>
+            <stop offset="60%" style="stop-color:#3a3028"/>
+            <stop offset="100%" style="stop-color:#1a1410"/>
+          </linearGradient>
+          <linearGradient id="hardwareShine" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#5a4f42"/>
+            <stop offset="50%" style="stop-color:#1a1410"/>
+            <stop offset="100%" style="stop-color:#3a3028"/>
+          </linearGradient>
+          <!-- Suede interior -->
+          <linearGradient id="suedeInterior" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#7a2535"/>
+            <stop offset="100%" style="stop-color:#5a1a28"/>
+          </linearGradient>
+          <!-- Strap gradient -->
+          <linearGradient id="strapNoir" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#1c1c1c"/>
+            <stop offset="50%" style="stop-color:#0e0e0e"/>
+            <stop offset="100%" style="stop-color:#1a1a1a"/>
+          </linearGradient>
+          <linearGradient id="strapBordeaux" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#6b2030"/>
+            <stop offset="50%" style="stop-color:#4a1824"/>
+            <stop offset="100%" style="stop-color:#5c1f2e"/>
+          </linearGradient>
+          <!-- Subtle leather sheen -->
+          <linearGradient id="sheenNoir" x1="0%" y1="0%" x2="60%" y2="100%">
+            <stop offset="0%" style="stop-color:#2a2a2a;stop-opacity:0.5"/>
+            <stop offset="40%" style="stop-color:#0a0a0a;stop-opacity:0"/>
+            <stop offset="100%" style="stop-color:#0a0a0a;stop-opacity:0"/>
+          </linearGradient>
+          <linearGradient id="sheenBordeaux" x1="0%" y1="0%" x2="60%" y2="100%">
+            <stop offset="0%" style="stop-color:#8a3040;stop-opacity:0.4"/>
+            <stop offset="40%" style="stop-color:#4a1824;stop-opacity:0"/>
+            <stop offset="100%" style="stop-color:#4a1824;stop-opacity:0"/>
+          </linearGradient>
+          <filter id="softShadow">
+            <feDropShadow dx="3" dy="6" stdDeviation="8" flood-color="rgba(0,0,0,0.25)"/>
+          </filter>
+          <filter id="subtleGlow">
+            <feGaussianBlur stdDeviation="2" result="blur"/>
+            <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+          </filter>
+          <clipPath id="bagClip">
+            <rect x="60" y="120" width="360" height="300" rx="4"/>
+          </clipPath>
+        </defs>
+
+        <!-- ═══ SHOULDER STRAP (behind bag) ═══ -->
+        <g id="strap" opacity="0.9">
+          <!-- Left strap section going up and over -->
+          <path d="M 155 148 Q 145 80 160 50 Q 175 20 240 18 Q 305 20 320 50 Q 335 80 325 148"
+                fill="none" stroke="url(#strapNoir)" stroke-width="11" stroke-linecap="round" id="strapPath"/>
+          <path d="M 155 148 Q 145 80 160 50 Q 175 20 240 18 Q 305 20 320 50 Q 335 80 325 148"
+                fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="3" stroke-linecap="round"/>
+          <!-- Hardware rings where strap attaches -->
+          <rect x="148" y="144" width="14" height="10" rx="2" fill="url(#hardware)" stroke="#1a1410" stroke-width="0.5"/>
+          <rect x="318" y="144" width="14" height="10" rx="2" fill="url(#hardware)" stroke="#1a1410" stroke-width="0.5"/>
+        </g>
+
+        <!-- ═══ BAG BODY — 3D PERSPECTIVE ═══ -->
+        <g filter="url(#softShadow)">
+
+          <!-- Side panel (left — depth illusion) -->
+          <path d="M 60 152 L 100 138 L 100 430 L 60 440 Z"
+                fill="url(#leatherNoirSide)" id="sidePanel"/>
+
+          <!-- Bottom panel -->
+          <path d="M 60 440 L 100 430 L 420 430 L 460 440 Z"
+                fill="#0a0a0a" id="bottomPanel"/>
+
+          <!-- Main front face -->
+          <rect x="100" y="138" width="320" height="292" rx="3"
+                fill="url(#leatherNoir)" id="mainFace"/>
+
+          <!-- Leather sheen overlay -->
+          <rect x="100" y="138" width="320" height="292" rx="3"
+                fill="url(#sheenNoir)" id="sheenOverlay"/>
+
+          <!-- Subtle stitch line — top edge -->
+          <line x1="108" y1="150" x2="412" y2="150" stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-dasharray="4,3"/>
+          <!-- Subtle stitch line — bottom edge -->
+          <line x1="108" y1="418" x2="412" y2="418" stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-dasharray="4,3"/>
+          <!-- Subtle stitch line — left edge -->
+          <line x1="112" y1="150" x2="112" y2="418" stroke="rgba(255,255,255,0.04)" stroke-width="1" stroke-dasharray="4,3"/>
+          <!-- Subtle stitch line — right edge -->
+          <line x1="408" y1="150" x2="408" y2="418" stroke="rgba(255,255,255,0.04)" stroke-width="1" stroke-dasharray="4,3"/>
+
+        </g>
+
+        <!-- ═══ TOP HANDLE ═══ -->
+        <g id="topHandle">
+          <!-- Handle arc -->
+          <path d="M 168 138 Q 168 90 240 85 Q 312 90 312 138"
+                fill="none" stroke="url(#strapNoir)" stroke-width="16" stroke-linecap="round" id="handlePath"/>
+          <!-- Handle highlight -->
+          <path d="M 172 136 Q 172 96 240 91 Q 308 96 308 136"
+                fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="4" stroke-linecap="round"/>
+          <!-- Handle attachment hardware left -->
+          <rect x="158" y="130" width="20" height="16" rx="3" fill="url(#hardwareShine)" stroke="#1a1410" stroke-width="0.5"/>
+          <line x1="162" y1="133" x2="162" y2="143" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+          <!-- Handle attachment hardware right -->
+          <rect x="302" y="130" width="20" height="16" rx="3" fill="url(#hardwareShine)" stroke="#1a1410" stroke-width="0.5"/>
+          <line x1="306" y1="133" x2="306" y2="143" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+        </g>
+
+        <!-- ═══ TURN-LOCK CLOSURE ═══ -->
+        <g id="turnlock" transform="translate(240, 282)">
+          <!-- Lock plate -->
+          <rect x="-32" y="-18" width="64" height="36" rx="4"
+                fill="url(#hardware)" stroke="rgba(255,255,255,0.08)" stroke-width="0.5"/>
+          <!-- Lock mechanism outer ring -->
+          <circle cx="0" cy="0" r="13" fill="url(#hardwareShine)" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
+          <!-- Lock mechanism inner -->
+          <circle cx="0" cy="0" r="8" fill="url(#hardware)"/>
+          <!-- Turn indicator line -->
+          <line x1="0" y1="-5" x2="0" y2="-10" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Engraved brand mark (micro) -->
+          <text x="0" y="26" text-anchor="middle" font-family="'EB Garamond', serif"
+                font-size="5.5" letter-spacing="1.5" fill="rgba(255,255,255,0.2)"
+                font-weight="400">ORYELLA</text>
+          <!-- Plate rivets -->
+          <circle cx="-26" cy="-12" r="2" fill="url(#hardwareShine)"/>
+          <circle cx="26" cy="-12" r="2" fill="url(#hardwareShine)"/>
+          <circle cx="-26" cy="12" r="2" fill="url(#hardwareShine)"/>
+          <circle cx="26" cy="12" r="2" fill="url(#hardwareShine)"/>
+        </g>
+
+        <!-- ═══ BASE FEET ═══ -->
+        <g id="baseFeet">
+          <circle cx="130" cy="432" r="5" fill="url(#hardwareShine)" stroke="#1a1410" stroke-width="0.5"/>
+          <circle cx="130" cy="432" r="2" fill="url(#hardware)"/>
+          <circle cx="200" cy="432" r="5" fill="url(#hardwareShine)" stroke="#1a1410" stroke-width="0.5"/>
+          <circle cx="200" cy="432" r="2" fill="url(#hardware)"/>
+          <circle cx="280" cy="432" r="5" fill="url(#hardwareShine)" stroke="#1a1410" stroke-width="0.5"/>
+          <circle cx="280" cy="432" r="2" fill="url(#hardware)"/>
+          <circle cx="350" cy="432" r="5" fill="url(#hardwareShine)" stroke="#1a1410" stroke-width="0.5"/>
+          <circle cx="350" cy="432" r="2" fill="url(#hardware)"/>
+        </g>
+
+        <!-- ═══ D-RINGS for strap ═══ -->
+        <g id="drings">
+          <!-- Left D-ring -->
+          <path d="M 120 390 Q 115 383 120 376 L 136 376 L 136 390 Z"
+                fill="none" stroke="url(#hardware)" stroke-width="4" stroke-linecap="round"/>
+          <!-- Right D-ring -->
+          <path d="M 360 390 Q 365 383 360 376 L 344 376 L 344 390 Z"
+                fill="none" stroke="url(#hardware)" stroke-width="4" stroke-linecap="round"/>
+        </g>
+
+        <!-- ═══ SUBTLE CREASE LINES (leather character) ═══ -->
+        <g opacity="0.04" id="creases">
+          <line x1="240" y1="138" x2="240" y2="430" stroke="white" stroke-width="0.5"/>
+          <path d="M 100 200 Q 180 196 240 198 Q 300 200 420 196" fill="none" stroke="white" stroke-width="0.5"/>
+          <path d="M 100 360 Q 180 358 240 360 Q 300 362 420 358" fill="none" stroke="white" stroke-width="0.5"/>
+        </g>
+
+        <!-- ═══ PROSPECTUS SLOT INDICATOR (interior peek) ═══ -->
+        <!-- Small interior slot visible at top opening -->
+        <g id="interiorPeek" opacity="0.7">
+          <rect x="100" y="138" width="320" height="16" rx="3"
+                fill="url(#suedeInterior)" opacity="0.6"/>
+          <!-- Prospectus booklet hint -->
+          <rect x="218" y="134" width="44" height="8" rx="1"
+                fill="#8B1A2E" stroke="rgba(184,150,12,0.4)" stroke-width="0.5"/>
+        </g>
+
+        <!-- ═══ DIMENSION ANNOTATIONS ═══ -->
+        <g id="dimensions" opacity="0.35">
+          <!-- Width arrow -->
+          <line x1="100" y1="472" x2="420" y2="472" stroke="#B8960C" stroke-width="0.8"/>
+          <line x1="100" y1="468" x2="100" y2="476" stroke="#B8960C" stroke-width="0.8"/>
+          <line x1="420" y1="468" x2="420" y2="476" stroke="#B8960C" stroke-width="0.8"/>
+          <text x="260" y="486" text-anchor="middle" font-family="'EB Garamond'" font-size="10"
+                fill="#B8960C" letter-spacing="1">32 cm</text>
+          <!-- Height arrow -->
+          <line x1="36" y1="138" x2="36" y2="430" stroke="#B8960C" stroke-width="0.8"/>
+          <line x1="32" y1="138" x2="40" y2="138" stroke="#B8960C" stroke-width="0.8"/>
+          <line x1="32" y1="430" x2="40" y2="430" stroke="#B8960C" stroke-width="0.8"/>
+          <text x="24" y="290" text-anchor="middle" font-family="'EB Garamond'" font-size="10"
+                fill="#B8960C" letter-spacing="1" transform="rotate(-90, 24, 290)">24 cm</text>
+          <!-- Depth indicator -->
+          <line x1="60" y1="152" x2="100" y2="138" stroke="#B8960C" stroke-width="0.8" opacity="0.5"/>
+          <text x="62" y="132" font-family="'EB Garamond'" font-size="9"
+                fill="#B8960C" letter-spacing="0.5" opacity="0.7">12 cm</text>
+        </g>
+
+      </svg>
+      <div class="bag-shadow" id="bagShadow"></div>
+
+      <!-- View toggle dots -->
+      <div class="view-toggle">
+        <div class="view-dot active" onclick="setView(0)" title="Front view"></div>
+        <div class="view-dot" onclick="setView(1)" title="Interior view"></div>
+        <div class="view-dot" onclick="setView(2)" title="Detail view"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INFO PANEL -->
+  <div class="panel">
+    <div class="panel-top">
+      <p class="collection-label">The Oryelle Collection — 2026</p>
+      <h1 class="product-name">The Oryella<br>No. 1</h1>
+      <p class="product-sub">Launch Edition — 30 Placements</p>
+      <div class="gold-rule"></div>
+
+      <!-- Colourway selector -->
+      <p class="colourway-label">Colourway</p>
+      <div class="colourways">
+        <div class="swatch active" onclick="setColour('noir')" id="swatchNoir">
+          <div class="swatch-circle" style="background:#141414; box-shadow: 0 0 0 1px rgba(0,0,0,0.3)"></div>
+          <span class="swatch-name">Noir</span>
+        </div>
+        <div class="swatch" onclick="setColour('bordeaux')" id="swatchBordeaux">
+          <div class="swatch-circle" style="background:#5C1F2E; box-shadow: 0 0 0 1px rgba(0,0,0,0.2)"></div>
+          <span class="swatch-name">Bordeaux</span>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="detail-tabs">
+        <div class="tab active" onclick="setTab('material')">Materials</div>
+        <div class="tab" onclick="setTab('hardware')">Hardware</div>
+        <div class="tab" onclick="setTab('interior')">Interior</div>
+      </div>
+
+      <div class="tab-content active" id="tab-material">
+        <div class="specs">
+          <div class="spec-row">
+            <span class="spec-key">Leather</span>
+            <span class="spec-val">Full-grain vegetable-tanned cowhide</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Finish</span>
+            <span class="spec-val">Smooth matte</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Dimensions</span>
+            <span class="spec-val">32 × 24 × 12 cm</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Strap</span>
+            <span class="spec-val">Detachable, 100–120 cm</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Origin</span>
+            <span class="spec-val">Portugal — Atelier Production</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="tab-hardware">
+        <div class="specs">
+          <div class="spec-row">
+            <span class="spec-key">Finish</span>
+            <span class="spec-val">Blackened antique brass</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Closure</span>
+            <span class="spec-val">Turn-lock, Oryella engraved</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Feet</span>
+            <span class="spec-val">4 × blackened brass base feet</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">D-rings</span>
+            <span class="spec-val">2 × side-mounted, blackened</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Branding</span>
+            <span class="spec-val">Engraved turn-lock only</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="tab-interior">
+        <div class="specs">
+          <div class="spec-row">
+            <span class="spec-key">Lining</span>
+            <span class="spec-val">Deep burgundy suede</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Pockets</span>
+            <span class="spec-val">1 zip, 2 slip pockets</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Prospectus slot</span>
+            <span class="spec-val">Centred, leather-framed</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">NFC chip</span>
+            <span class="spec-val">Embedded in Prospectus</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Branding</span>
+            <span class="spec-val">Debossed interior leather tab</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prospectus note -->
+      <div class="prospectus-note">
+        <p>Every bag carries the Oryella Prospectus. Tap it, and something private is waiting.</p>
+        <span>The Charge — once daily — indefinitely</span>
+      </div>
+
+    </div>
+
+    <div>
+      <div class="placement-line">Request your placement</div>
+      <p class="batch-note">Launch batch — 30 placements only.<br>20 Noir · 10 Bordeaux.</p>
+    </div>
+  </div>
+
+</div>
+
+<footer class="footer-strip">
+  <span class="footer-text">Oryella Noir Atelier</span>
+  <span class="footer-text">oryella.com</span>
+  <span class="footer-text">The Oryelle Collection — 2026</span>
+</footer>
+
+<script>
+  // Colour switching
+  const colours = {
+    noir: {
+      main: 'url(#leatherNoir)',
+      side: 'url(#leatherNoirSide)',
+      top: 'url(#leatherNoirTop)',
+      strap: 'url(#strapNoir)',
+      sheen: 'url(#sheenNoir)',
+      shadow: 'rgba(0,0,0,0.18)'
+    },
+    bordeaux: {
+      main: 'url(#leatherBordeaux)',
+      side: 'url(#leatherBordeauxSide)',
+      top: 'url(#leatherBordeauxTop)',
+      strap: 'url(#strapBordeaux)',
+      sheen: 'url(#sheenBordeaux)',
+      shadow: 'rgba(80,20,40,0.2)'
+    }
+  };
+
+  function setColour(c) {
+    const col = colours[c];
+    document.getElementById('mainFace').setAttribute('fill', col.main);
+    document.getElementById('sheenOverlay').setAttribute('fill', col.sheen);
+    document.getElementById('sidePanel').setAttribute('fill', col.side);
+    document.getElementById('strapPath').setAttribute('stroke', col.strap);
+    document.getElementById('handlePath').setAttribute('stroke', col.strap);
+
+    // Update swatches
+    document.getElementById('swatchNoir').classList.toggle('active', c === 'noir');
+    document.getElementById('swatchBordeaux').classList.toggle('active', c === 'bordeaux');
+
+    // Animate transition
+    const wrapper = document.getElementById('bagWrapper');
+    wrapper.style.transition = 'opacity 0.3s ease';
+    wrapper.style.opacity = '0.7';
+    setTimeout(() => { wrapper.style.opacity = '1'; }, 300);
+  }
+
+  // Tab switching
+  function setTab(t) {
+    document.querySelectorAll('.tab').forEach((el, i) => {
+      const names = ['material','hardware','interior'];
+      el.classList.toggle('active', names[i] === t);
+    });
+    document.querySelectorAll('.tab-content').forEach(el => {
+      el.classList.toggle('active', el.id === 'tab-' + t);
+    });
+  }
+
+  // View dots (front / interior / detail)
+  const views = [
+    { crease: 1, interior: 0.7, dim: 0.35 },
+    { crease: 0, interior: 1, dim: 0 },
+    { crease: 0.08, interior: 0.4, dim: 0 }
+  ];
+
+  function setView(v) {
+    document.querySelectorAll('.view-dot').forEach((d, i) => d.classList.toggle('active', i === v));
+    const view = views[v];
+    document.getElementById('creases').style.opacity = view.crease;
+    document.getElementById('interiorPeek').style.opacity = view.interior;
+    document.getElementById('dimensions').style.opacity = view.dim;
+  }
+
+  // Subtle parallax on mouse move
+  const stage = document.querySelector('.stage');
+  stage.addEventListener('mousemove', e => {
+    const rect = stage.getBoundingClientRect();
+    const x = (e.clientX - rect.left - rect.width/2) / rect.width;
+    const y = (e.clientY - rect.top - rect.height/2) / rect.height;
+    document.getElementById('bagWrapper').style.transform =
+      `perspective(800px) rotateY(${x * 4}deg) rotateX(${-y * 2}deg) translateY(0)`;
+  });
+  stage.addEventListener('mouseleave', () => {
+    document.getElementById('bagWrapper').style.transform = 'perspective(800px) rotateY(0) rotateX(0)';
+    document.getElementById('bagWrapper').style.transition = 'transform 0.6s ease';
+  });
+</script>
+</body>
+</html>
